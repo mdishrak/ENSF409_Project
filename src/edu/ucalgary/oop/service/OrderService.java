@@ -6,6 +6,7 @@ import edu.ucalgary.oop.exception.InventoryException;
 import edu.ucalgary.oop.model.FurnitureItem;
 import edu.ucalgary.oop.util.FileGenerator;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -52,6 +53,12 @@ public class OrderService {
         // Update inventory
         for (FurnitureItem item : selectedItems) {
             furnitureDao.delete(item);
+        }
+
+        try {
+            FileGenerator.generateTextFile(orderForm, "orderform.txt");
+        } catch (IOException e) {
+            e.printStackTrace();
         }
 
         // Return order details
