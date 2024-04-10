@@ -1,20 +1,36 @@
-
-
 package edu.ucalgary.oop;
 
+import edu.ucalgary.oop.controller.ConsoleController;
+import edu.ucalgary.oop.dao.FurnitureDaoImpl;
+import edu.ucalgary.oop.dao.IFurnitureDao;
+import edu.ucalgary.oop.dao.IManufactureDao;
+import edu.ucalgary.oop.dao.ManufactureDaoImpl;
+import edu.ucalgary.oop.service.InventoryService;
+import edu.ucalgary.oop.service.OrderService;
+import edu.ucalgary.oop.util.DatabaseConnection;
+import edu.ucalgary.oop.util.FileGenerator;
 
 public class Main {
+    static final String URL = "jdbc:postgresql://localhost:5432/inventory";
+    static final String USER = "oop";
+    static final String PASSWORD = "ucalgary";
+
+
     public static void main(String[] args) {
-//        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-//        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.print("Hello and welcome!");
-//
-//        for (int i = 1; i <= 5; i++) {
-//            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-//            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-//            System.out.println("i = " + i);
+        try {
+            DatabaseConnection connection = new DatabaseConnection(URL, USER, PASSWORD);
+            connection.connect();
+            IFurnitureDao furnitureDao = new FurnitureDaoImpl(connection);
+            IManufactureDao manufactureDao = new ManufactureDaoImpl(connection);
+            InventoryService inventoryService = new InventoryService(furnitureDao);
+            OrderService orderService = new OrderService(furnitureDao, manufactureDao, new FileGenerator());
+            ConsoleController controller = new ConsoleController(inventoryService, orderService);
+            controller.startInteraction();
 
-
-
+        } catch (Exception e) {
+            e.printStackTrace();
+            // Handle exceptions such as connection errors here
         }
     }
+}
+
