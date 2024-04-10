@@ -11,6 +11,7 @@ import edu.ucalgary.oop.util.DatabaseConnection;
 import edu.ucalgary.oop.util.FileGenerator;
 
 public class Main {
+    /* made sure to operate with correct user and pass. */
     static final String URL = "jdbc:postgresql://localhost:5432/inventory";
     static final String USER = "oop";
     static final String PASSWORD = "ucalgary";

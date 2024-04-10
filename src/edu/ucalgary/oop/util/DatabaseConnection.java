@@ -31,7 +31,7 @@ public class DatabaseConnection {
             try {
                 connection.close();
             } catch (SQLException e) {
-                // TODO: Handle the exception
+                e.printStackTrace();
             }
         }
     }

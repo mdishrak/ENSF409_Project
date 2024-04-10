@@ -37,13 +37,13 @@ public class ConsoleController {
         boolean continueInteraction = true;
         while (continueInteraction) {
             System.out.println("Welcome to the Furniture Ordering System");
-            System.out.println("Please enter the furniture category: (e.g. chair, table, lamp or filing)");
+            System.out.println("Please enter the furniture category (e.g. chair, table, lamp or filing): ");
             String category = scanner.nextLine().toLowerCase();
 
-            System.out.println("Please enter the furniture type: (e.g. mesh, task, small, swing arm, etc.)");
+            System.out.println("Please enter the furniture type (e.g. mesh, standing, small, swing arm, etc.): ");
             String type = scanner.nextLine().toLowerCase();
 
-            System.out.println("Please enter the number of items:");
+            System.out.println("Please enter the number of items (int value > 0): ");
             int numItems = Integer.parseInt(scanner.nextLine());
 
             // Call to service layer to handle the business logic

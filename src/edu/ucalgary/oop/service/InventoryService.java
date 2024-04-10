@@ -3,6 +3,10 @@ package edu.ucalgary.oop.service;
 import edu.ucalgary.oop.dao.IFurnitureDao;
 import edu.ucalgary.oop.model.FurnitureItem;
 
+/* @param furnitureDao: The data access object for furniture items
+* @return List<FurnitureItem>: A list of furniture items that are in stock
+* */
+
 import java.util.List;
 
 public class InventoryService {
