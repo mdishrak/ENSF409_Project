@@ -28,6 +28,20 @@ Contains all source files for operating the application.
 - Services for managing the inventory and orders.
 - Handle the business logic related to the inventory and orders.
 
+
+## How to Run from Terminal
+
+1. Compile the project: Navigate to the root directory of your project in the terminal and run the following command to compile your Java files into bytecode:
+
+2. ```bash
+ javac -d bin src/**/*.java
+
+3. java -cp bin edu.ucalgary.oop.Main
+
+
+
+
+
 ### Test Folder
 
 Contains all testing files for validating the application.
