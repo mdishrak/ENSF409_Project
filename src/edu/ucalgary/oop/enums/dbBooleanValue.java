@@ -1,5 +1,10 @@
 package edu.ucalgary.oop.enums;
 
+/*
+* works with the database to store boolean values
+* translates boolean values, validates and converts them appropriately
+* */
+
 public enum dbBooleanValue {
     TRUE("Y"),
     FALSE("N");

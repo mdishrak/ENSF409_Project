@@ -63,5 +63,5 @@ public class ManufactureDaoImpl implements IManufactureDao {
         return manufacturers;
     }
 
-    // Implement additional methods as needed...
+
 }
