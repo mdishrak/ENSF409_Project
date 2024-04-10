@@ -16,8 +16,8 @@ public class FurnitureDaoImpl implements IFurnitureDao {
     }
 
     /**
-     * @param id the id of the chair
-     * @return the chair with the given id
+     * @param id the id number of the chair in inventory.sql
+     * @return the chair with the given id inventory.sql
      */
     @Override
     public Chair findChairById(String id) throws InventoryException {
@@ -70,7 +70,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
         ResultSet resultSet = null;
         Statement statement = null;
 
-        try {
+        try {  // try to connect to the database and get all the chairs
             Connection connection = databaseConnection.getConnection();
             statement = connection.createStatement();
             resultSet = statement.executeQuery("SELECT * FROM chair");
@@ -106,8 +106,8 @@ public class FurnitureDaoImpl implements IFurnitureDao {
     }
 
     /**
-     * @param type
-     * @return
+     * @param type the type of the chair
+     * @return  a list of chairs with the given type
      */
     @Override
     public List<Chair> findChairsByType(String type) throws InventoryException {
@@ -116,13 +116,13 @@ public class FurnitureDaoImpl implements IFurnitureDao {
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
 
-        try {
+        try { // try to connect to the database and get all the chairs with the given type
             Connection connection = databaseConnection.getConnection();
             preparedStatement = connection.prepareStatement("SELECT * FROM chair WHERE type = ?");
             preparedStatement.setString(1, typeCapitalized);
             resultSet = preparedStatement.executeQuery();
 
-            while (resultSet.next()) {
+            while (resultSet.next()) { // add the chairs to the list
                 String chairId = resultSet.getString("id");
                 String chairType = resultSet.getString("type");
                 int price = resultSet.getInt("price");
@@ -158,11 +158,11 @@ public class FurnitureDaoImpl implements IFurnitureDao {
      * @return the desk with the given id
      */
     @Override
-    public Desk findDeskById(String id) throws InventoryException {
+    public Desk findDeskById(String id) throws InventoryException { // find the desk by id
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
 
-        try {
+        try { // try to connect to the database and get the desk with the given id
             Connection connection = databaseConnection.getConnection();
             preparedStatement = connection.prepareStatement(
                     "SELECT * FROM desk WHERE id = ?"
@@ -199,7 +199,8 @@ public class FurnitureDaoImpl implements IFurnitureDao {
     }
 
     @Override
-    public List<Desk> findAllDesks() throws InventoryException {
+    public List<Desk> findAllDesks() throws InventoryException { // find all the desks
+                                                                 // throws exception if it fails
         List<Desk> desks = new ArrayList<>();
         ResultSet resultSet = null;
         Statement statement = null;
@@ -290,7 +291,8 @@ public class FurnitureDaoImpl implements IFurnitureDao {
      * @return the filing with the given id
      */
     @Override
-    public Filing findFilingById(String id) throws InventoryException {
+    public Filing findFilingById(String id) throws InventoryException { // find all the filing cabinets
+        // throws exception if it fails
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
 

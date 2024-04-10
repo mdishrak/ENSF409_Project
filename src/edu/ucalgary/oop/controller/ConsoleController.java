@@ -6,6 +6,22 @@ import edu.ucalgary.oop.service.OrderService;
 
 import java.util.Scanner;
 
+/* this class is responsible for interacting with the user
+the first prompt asks the user to enter the furniture category any of the following: chair, table, lamp or filing
+the second prompt asks the user to enter the furniture type any of the following: mesh, task, small, swing arm, etc.
+the third prompt asks the user to enter the number of items
+the user input is then passed to the orderService to create an order
+the order confirmation is then printed to the console and the user is asked if they would like to place another order
+
+
+if yes
+the user is prompted to enter the furniture category, type and number of items again
+
+if no
+the interaction ends and output.txt is generated with the order confirmation with the help of the fileGenerator.java
+
+* */
+
 public class ConsoleController {
     private final InventoryService inventoryService;
     private final OrderService orderService;
