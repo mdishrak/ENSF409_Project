@@ -36,7 +36,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String chairId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean legs = parseYesNo(resultSet.getString("legs"));
                 boolean arms = parseYesNo(resultSet.getString("arms"));
                 boolean seat = parseYesNo(resultSet.getString("seat"));
@@ -79,7 +79,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String chairId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean legs = parseYesNo(resultSet.getString("legs"));
                 boolean arms = parseYesNo(resultSet.getString("arms"));
                 boolean seat = parseYesNo(resultSet.getString("seat"));
@@ -174,7 +174,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String deskId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean legs = parseYesNo(resultSet.getString("legs"));
                 boolean top = parseYesNo(resultSet.getString("top"));
                 boolean drawer = parseYesNo(resultSet.getString("drawer"));
@@ -213,7 +213,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String deskId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean legs = parseYesNo(resultSet.getString("legs"));
                 boolean top = parseYesNo(resultSet.getString("top"));
                 boolean drawer = parseYesNo(resultSet.getString("drawer"));
@@ -244,6 +244,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
      */
     @Override
     public List<Desk> findDesksByType(String type) throws InventoryException {
+        String typeCapitalized = type.substring(0, 1).toUpperCase() + type.substring(1);
         List<Desk> desks = new ArrayList<>();
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
@@ -251,14 +252,14 @@ public class FurnitureDaoImpl implements IFurnitureDao {
         try {
             Connection connection = databaseConnection.getConnection();
             preparedStatement = connection.prepareStatement("SELECT * FROM desk WHERE type = ?");
-            preparedStatement.setString(1, type);
+            preparedStatement.setString(1, typeCapitalized);
             resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
                 String deskId = resultSet.getString("id");
                 String deskType = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean legs = parseYesNo(resultSet.getString("legs"));
                 boolean top = parseYesNo(resultSet.getString("top"));
                 boolean drawer = parseYesNo(resultSet.getString("drawer"));
@@ -266,7 +267,9 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 desks.add(new Desk(deskId, deskType, price, manuId, legs, top, drawer));
             }
         } catch (SQLException e) {
-            throw new InventoryException("Failed to find desks by type");
+            e.printStackTrace();
+//            throw new InventoryException("Failed to find desks by type");
+//            throw new InventoryException("Failed to find desks by type");
         } finally {
             try {
                 if (resultSet != null) {
@@ -303,7 +306,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String filingId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean rails = parseYesNo(resultSet.getString("rails"));
                 boolean drawers = parseYesNo(resultSet.getString("drawers"));
                 boolean cabinet = parseYesNo(resultSet.getString("cabinet"));
@@ -342,7 +345,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String filingId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean rails = parseYesNo(resultSet.getString("rails"));
                 boolean drawers = parseYesNo(resultSet.getString("drawers"));
                 boolean cabinet = parseYesNo(resultSet.getString("cabinet"));
@@ -373,6 +376,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
      */
     @Override
     public List<Filing> findFilingsByType(String type) throws InventoryException {
+        String typeCapitalized = type.substring(0, 1).toUpperCase() + type.substring(1);
         List<Filing> filings = new ArrayList<>();
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
@@ -380,14 +384,14 @@ public class FurnitureDaoImpl implements IFurnitureDao {
         try {
             Connection connection = databaseConnection.getConnection();
             preparedStatement = connection.prepareStatement("SELECT * FROM filing WHERE type = ?");
-            preparedStatement.setString(1, type);
+            preparedStatement.setString(1, typeCapitalized);
             resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
                 String filingId = resultSet.getString("id");
                 String filingType = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean rails = parseYesNo(resultSet.getString("rails"));
                 boolean drawers = parseYesNo(resultSet.getString("drawers"));
                 boolean cabinet = parseYesNo(resultSet.getString("cabinet"));
@@ -433,7 +437,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String lampId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean base = parseYesNo(resultSet.getString("base"));
                 boolean bulb = parseYesNo(resultSet.getString("bulb"));
 
@@ -474,7 +478,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 String lampId = resultSet.getString("id");
                 String type = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean base = parseYesNo(resultSet.getString("base"));
                 boolean bulb = parseYesNo(resultSet.getString("bulb"));
 
@@ -504,6 +508,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
      */
     @Override
     public List<Lamp> findLampsByType(String type) throws InventoryException {
+        String typeCapitalized = type.substring(0, 1).toUpperCase() + type.substring(1);
         List<Lamp> lamps = new ArrayList<>();
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
@@ -511,14 +516,14 @@ public class FurnitureDaoImpl implements IFurnitureDao {
         try {
             Connection connection = databaseConnection.getConnection();
             preparedStatement = connection.prepareStatement("SELECT * FROM lamp WHERE type = ?");
-            preparedStatement.setString(1, type);
+            preparedStatement.setString(1, typeCapitalized);
             resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
                 String lampId = resultSet.getString("id");
                 String lampType = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean base = parseYesNo(resultSet.getString("base"));
                 boolean bulb = parseYesNo(resultSet.getString("bulb"));
 
