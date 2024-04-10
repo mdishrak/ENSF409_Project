@@ -4,6 +4,13 @@ This project is a Furniture Ordering System implemented in Java. It allows users
 
 ## src Files
 
+## developed using PostgreSQL
+
+
+##     static final String URL = "jdbc:postgresql://localhost:5432/inventory";
+##   static final String USER = "oop";
+##    static final String PASSWORD = "ucalgary";
+
 ### Main Folder
 
 Contains all source files for operating the application.
