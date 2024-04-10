@@ -1,3 +1,13 @@
+/**
+ @author Md Ishrak Mashroor <a href="mailto:mdishrak.mashroor@ucalgary.ca">mdishrak.mashroor@ucalgary.ca</a>
+
+ Group 18 - other members:  Md Ishrak Mashroor (30126511)
+
+ @version       1.1
+ @since         1.0
+ */
+
+
 package edu.ucalgary.oop;
 
 import edu.ucalgary.oop.controller.ConsoleController;
