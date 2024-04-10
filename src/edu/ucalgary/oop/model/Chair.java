@@ -1,5 +1,7 @@
 package edu.ucalgary.oop.model;
 
+// recieves the id, type, price, and manuId from the FurnitureItem class and creates chair object with the given parameters
+
 public class Chair extends FurnitureItem {
     private final boolean legs;
     private final boolean arms;
@@ -25,9 +27,10 @@ public class Chair extends FurnitureItem {
     @Override
     public boolean isUsable() {
         // For Chair, all parts must be in usable condition to be considered usable.
+        // if the bool value is N, then the part is not usable.
+        // verify using dbBooleanValue interface
+
         return legs && arms && seat && cushion;
     }
 
-    // Getters and other methods specific to Chair
-    // ...
 }

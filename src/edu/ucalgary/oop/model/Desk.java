@@ -32,6 +32,6 @@ public class Desk extends FurnitureItem {
         return drawer;
     }
 
-    // ... Other methods specific to Desk ...
+
 }
 

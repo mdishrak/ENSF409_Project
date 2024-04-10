@@ -31,5 +31,4 @@ public class Filing extends FurnitureItem {
         return cabinet;
     }
 
-    // ... Other methods specific to Filing ...
 }

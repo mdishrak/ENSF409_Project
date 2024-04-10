@@ -46,5 +46,5 @@ public class Manufacturer {
         this.province = province;
     }
 
-    // ... Additional methods, like toString(), equals(), and hashCode() ...
+
 }
