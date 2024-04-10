@@ -111,6 +111,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
      */
     @Override
     public List<Chair> findChairsByType(String type) throws InventoryException {
+        String typeCapitalized = type.substring(0, 1).toUpperCase() + type.substring(1);
         List<Chair> chairs = new ArrayList<>();
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
@@ -118,14 +119,14 @@ public class FurnitureDaoImpl implements IFurnitureDao {
         try {
             Connection connection = databaseConnection.getConnection();
             preparedStatement = connection.prepareStatement("SELECT * FROM chair WHERE type = ?");
-            preparedStatement.setString(1, type);
+            preparedStatement.setString(1, typeCapitalized);
             resultSet = preparedStatement.executeQuery();
 
             while (resultSet.next()) {
                 String chairId = resultSet.getString("id");
                 String chairType = resultSet.getString("type");
                 int price = resultSet.getInt("price");
-                String manuId = resultSet.getString("manuId");
+                String manuId = resultSet.getString("manuid");
                 boolean legs = parseYesNo(resultSet.getString("legs"));
                 boolean arms = parseYesNo(resultSet.getString("arms"));
                 boolean seat = parseYesNo(resultSet.getString("seat"));
@@ -134,6 +135,7 @@ public class FurnitureDaoImpl implements IFurnitureDao {
                 chairs.add(new Chair(chairId, chairType, price, manuId, legs, arms, seat, cushion));
             }
         } catch (SQLException e) {
+            e.printStackTrace();
             throw new InventoryException("Failed to find chairs by type");
         } finally {
             try {
