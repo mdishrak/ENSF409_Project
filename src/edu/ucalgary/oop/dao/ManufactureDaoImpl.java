@@ -9,6 +9,11 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+/*
+* here this class connects to the db and retrieves the manufacturer data
+*  moreover it implements the IManufactureDao interface
+* */
+
 public class ManufactureDaoImpl implements IManufactureDao {
     private final DatabaseConnection connection;
 
