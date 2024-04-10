@@ -3,7 +3,7 @@
 
  Group 18 - other members:  Md Ishrak Mashroor (30126511)
 
- @version       1.1
+ @version       1.2
  @since         1.0
  */
 

@@ -2,7 +2,7 @@ Furniture Order Form
 Faculty Name: ENSF
 Contact: Julius Caesar
 Date: 03/15/2022
-Original Request: standing desk, 1
+Original Request: small filing, 1
 Items Ordered
-ID: D2341
-Total Price: $100
+ID: F001
+Total Price: $50
