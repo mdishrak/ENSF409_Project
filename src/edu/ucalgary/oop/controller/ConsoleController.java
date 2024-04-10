@@ -37,7 +37,7 @@ public class ConsoleController {
         boolean continueInteraction = true;
         while (continueInteraction) {
             System.out.println("Welcome to the Furniture Ordering System");
-            System.out.println("Please enter the furniture category (e.g. chair, table, lamp or filing): ");
+            System.out.println("Please enter the furniture category (e.g. chair, desk, lamp or filing): ");
             String category = scanner.nextLine().toLowerCase();
 
             System.out.println("Please enter the furniture type (e.g. mesh, standing, small, swing arm, etc.): ");
