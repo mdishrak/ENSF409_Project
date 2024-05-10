@@ -1,7 +1,5 @@
 package edu.ucalgary.oop.model;
 
-/*is an abstract method that instantiates
-* */
 
 public abstract class FurnitureItem {
     protected String id;
