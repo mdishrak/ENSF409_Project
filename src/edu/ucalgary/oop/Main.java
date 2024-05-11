@@ -37,17 +37,17 @@ public class Main {
             IManufactureDao manufactureDao = new ManufactureDaoImpl(connection);
             InventoryService inventoryService = new InventoryService(furnitureDao);
             OrderService orderService = new OrderService(furnitureDao, manufactureDao, new FileGenerator());
-            ConsoleController controller = new ConsoleController(inventoryService, orderService);
-            controller.startInteraction();
+//            ConsoleController controller = new ConsoleController(inventoryService, orderService);
+//            controller.startInteraction();
 
 
             ////////////////////////////////////////// added GUI //////////////////////////////////////////
 
             // Start interaction in a new thread
-//            new Thread(() -> {
-//                ConsoleController controller = new ConsoleController(inventoryService, orderService);
-//                controller.startInteraction();
-//            }).start();
+            new Thread(() -> {
+                ConsoleController controller = new ConsoleController(inventoryService, orderService);
+                controller.startInteraction();
+            }).start();
 
             // Create an instance of MainGui on the EDT
             javax.swing.SwingUtilities.invokeLater(() -> {
