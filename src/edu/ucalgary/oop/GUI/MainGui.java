@@ -36,7 +36,7 @@ public class MainGui extends JFrame {
         submitButton = new JButton("Submit");
         add(submitButton, BorderLayout.SOUTH);
 
-        setSize(300, 300);
+        setSize(600, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 

@@ -43,16 +43,18 @@ public class Main {
 
             ////////////////////////////////////////// added GUI //////////////////////////////////////////
 
-            // Start interaction in a new thread
-            new Thread(() -> {
-                ConsoleController controller = new ConsoleController(inventoryService, orderService);
-                controller.startInteraction();
-            }).start();
 
             // Create an instance of MainGui on the EDT
             javax.swing.SwingUtilities.invokeLater(() -> {
                 MainGui gui = new MainGui();
                 gui.display();
+
+            // Start interaction in a new thread
+            new Thread(() -> {
+                ConsoleController controller = new ConsoleController(inventoryService, orderService, gui);
+                controller.startInteraction();
+            }).start();
+
             });
             ////////////////////////////////////////////////////////////////////////////////////////////////
 
