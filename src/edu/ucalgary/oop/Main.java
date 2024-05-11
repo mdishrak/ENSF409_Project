@@ -19,6 +19,8 @@ import edu.ucalgary.oop.service.InventoryService;
 import edu.ucalgary.oop.service.OrderService;
 import edu.ucalgary.oop.util.DatabaseConnection;
 import edu.ucalgary.oop.util.FileGenerator;
+import edu.ucalgary.oop.GUI.MainGui;  // import GUI package ////////////////////////////////
+
 
 public class Main {
     /* made sure to operate with correct user and pass. */
@@ -37,6 +39,23 @@ public class Main {
             OrderService orderService = new OrderService(furnitureDao, manufactureDao, new FileGenerator());
             ConsoleController controller = new ConsoleController(inventoryService, orderService);
             controller.startInteraction();
+
+
+            ////////////////////////////////////////// added GUI //////////////////////////////////////////
+
+            // Start interaction in a new thread
+//            new Thread(() -> {
+//                ConsoleController controller = new ConsoleController(inventoryService, orderService);
+//                controller.startInteraction();
+//            }).start();
+
+            // Create an instance of MainGui on the EDT
+            javax.swing.SwingUtilities.invokeLater(() -> {
+                MainGui gui = new MainGui();
+                gui.display();
+            });
+            ////////////////////////////////////////////////////////////////////////////////////////////////
+
 
         } catch (Exception e) {
             e.printStackTrace();
