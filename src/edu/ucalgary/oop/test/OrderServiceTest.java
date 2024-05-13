@@ -1,3 +1,5 @@
+//test files commented out because it disrupts functionality of the program
+
 //import edu.ucalgary.oop.dao.IFurnitureDao;
 //import edu.ucalgary.oop.dao.IManufactureDao;
 //import edu.ucalgary.oop.exception.InventoryException;

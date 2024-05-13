@@ -1,4 +1,7 @@
-//import edu.ucalgary.oop.dao.IFurnitureDao;
+//test files commented out because it disrupts functionality of the program
+
+
+// import edu.ucalgary.oop.dao.IFurnitureDao;
 //import edu.ucalgary.oop.model.FurnitureItem;
 //import edu.ucalgary.oop.service.InventoryService;
 //import org.junit.Before;
