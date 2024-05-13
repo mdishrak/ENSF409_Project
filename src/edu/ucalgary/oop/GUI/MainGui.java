@@ -14,14 +14,7 @@ public class MainGui extends JFrame {
     private JButton submitButton;
 
     public MainGui() {
-//        button = new JButton("Click me");
-//        button.addActionListener(new ActionListener() {
-//            @Override
-//            public void actionPerformed(ActionEvent e) {
-//                System.out.println("Button clicked");
-//            }
-//        });
-//        add(button);
+
 
         ///////// re-code MainGui
         setLayout(new BorderLayout());

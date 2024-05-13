@@ -4,7 +4,9 @@ This project is a Furniture Ordering System implemented in Java. It allows users
 
 ## src Files
 
-## developed using PostgreSQL
+
+
+## developed using IntelliJ IDE in correspondence to PostgreSQL to visualise and access database
 
 
 ##     static final String URL = "jdbc:postgresql://localhost:5432/inventory";
@@ -37,7 +39,7 @@ Contains all source files for operating the application.
 
 
 ## compile run using intelliJ IDE
-##
+## 
 
 
 
@@ -51,13 +53,35 @@ Contains all testing files for validating the application.
 - Contains tests for the OrderService class.
 - Tests the createOrder method with valid and invalid inputs.
 
-## How to Run
+## How to Run Using IntlliJ IDE 
 
 1. Open the project in IntelliJ IDEA.
 2. Run the Main.java file to start the application.
-3. Follow the prompts in the console to place orders.
+3. Follow the prompts in the console to and click submit place orders.
+4. Outputs will be updated in an orderform.txt in the same directory where 'src' is present 
+
+## How to Run Using terminal on MacOS / Linux
+1. cd  path/ to /src directory
+2. run this command to compile:
+
+        javac -d ../out edu/ucalgary/oop/*.java edu/ucalgary/oop/controller/*.java edu/ucalgary/oop/dao/*.java edu/ucalgary/oop/enums/*.java edu/ucalgary/oop/exception/*.java edu/ucalgary/oop/GUI/*.java edu/ucalgary/oop/model/*.java edu/ucalgary/oop/service/*.java edu/ucalgary/oop/util/*.java
+
+3.Run the project:  
+        
+        java -cp ../out:../lib/postgresql-42.7.3.jar edu.ucalgary.oop.Main
+    
+## How to Run Using cmd on Windows
+1. cd  path/ to /src directory
+2. run this command to compile:
+
+        javac -d ../out edu/ucalgary/oop/*.java edu/ucalgary/oop/controller/*.java edu/ucalgary/oop/dao/*.java edu/ucalgary/oop/enums/*.java edu/ucalgary/oop/exception/*.java edu/ucalgary/oop/GUI/*.java edu/ucalgary/oop/model/*.java edu/ucalgary/oop/service/*.java edu/ucalgary/oop/util/*.java
+
+3.Run the project:  
+       
+       java -cp ../out;../lib/postgresql-42.7.3.jar edu.ucalgary.oop.Main
+
+         
+
 
 ## How to Test
 
-1. Open the project in IntelliJ IDEA.
-2. Run the OrderServiceTest.java file to run the tests.

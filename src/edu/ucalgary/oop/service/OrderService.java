@@ -44,9 +44,9 @@ public class OrderService {
         // Generate order form
         String orderForm = fileGenerator.generateOrderString(
                 selectedItems,
-                "ENSF",
-                "Julius Caesar",
-                "03/15/2022",
+                "  ",
+                "  ",
+                "  ",
                 type + " " + category + ", " + quantity
         );
 

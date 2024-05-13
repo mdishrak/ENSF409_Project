@@ -1,8 +1,9 @@
 Furniture Order Form
-Faculty Name: ENSF
-Contact: Julius Caesar
-Date: 03/15/2022
-Original Request: mesh chair, 1
+Faculty Name:   
+Contact:   
+Date:   
+Original Request: mesh chair, 2
 Items Ordered
 ID: C9890
-Total Price: $50
+ID: C6748
+Total Price: $125
