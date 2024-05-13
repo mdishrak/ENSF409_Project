@@ -1,46 +1,72 @@
-//test files commented out because it disrupts functionality of the program
+/**
+ @author Md Ishrak Mashroor <a href="mailto:mdishrak.mashroor@ucalgary.ca">mdishrak.mashroor@ucalgary.ca</a>
+ @author Nita Das <a href="mailto:nita.das@ucalgary.ca">nita.das@ucalgary.ca</a>
 
-//import edu.ucalgary.oop.dao.IFurnitureDao;
-//import edu.ucalgary.oop.dao.IManufactureDao;
-//import edu.ucalgary.oop.exception.InventoryException;
-//import edu.ucalgary.oop.service.OrderService;
-//import edu.ucalgary.oop.util.FileGenerator;
-//import org.junit.Before;
-//import org.junit.Test;
-//
-////import static org.mockito.Mockito.mock;
-//
-//public class OrderServiceTest {
-//
-//    private IFurnitureDao furnitureDao;
-//    private IManufactureDao manufactureDao;
-//    private FileGenerator fileGenerator;
-//    private OrderService orderService;
-//
-//    @Before
-//    public void setUp() {
-//        furnitureDao = mock(IFurnitureDao.class);
-//        manufactureDao = mock(IManufactureDao.class);
-//        fileGenerator = mock(FileGenerator.class);
-//        orderService = new OrderService(furnitureDao, manufactureDao, fileGenerator);
-//    }
-//
-//    private IFurnitureDao mock(Class<IFurnitureDao> iFurnitureDaoClass) {
-//        return null;
-//    }
-//
-//    @Test(expected = InventoryException.class)
-//    public void testCreateOrderWithInvalidCategory() throws InventoryException {
-//        // Arrange
-//        String invalidCategory = null;
-//        String type = "Chair";
-//        int quantity = 5;
-//
-//        // Act
-//        orderService.createOrder(invalidCategory, type, quantity);
-//
-//        // Assert (Exception expected)
-//    }
-//
-//    // Add more test cases as needed
-//}
+
+ Group 18 - other members:  Md Ishrak Mashroor (30126511), Nita Das (30125005)
+
+ @version       12.0
+ @since         1.0
+ */
+/*
+package edu.ucalgary.oop.test;public class OrderServiceTest {
+}
+
+import static org.junit.Assert.*;
+import static org.mockito.Mockito.*;
+
+import java.util.Arrays;
+import java.util.List;
+
+import org.junit.Before;
+import org.junit.Test;
+
+import edu.ucalgary.oop.dao.IFurnitureDao;
+import edu.ucalgary.oop.model.FurnitureItem;
+import edu.ucalgary.oop.service.InventoryService;
+
+public class InventoryServiceTest {
+
+    private IFurnitureDao furnitureDaoMock;
+    private InventoryService inventoryService;
+
+    @Before
+    public void setUp() {
+        furnitureDaoMock = mock(IFurnitureDao.class);
+        inventoryService = new InventoryService(furnitureDaoMock);
+    }
+
+    @Test
+    public void testCheckInventory() {
+        // Mock data
+        List<FurnitureItem> mockItemList = Arrays.asList(
+                new FurnitureItem("Chair", 10),
+                new FurnitureItem("Table", 5)
+        );
+
+        // Mock behavior
+        when(furnitureDaoMock.getInventory()).thenReturn(mockItemList);
+
+        // Test
+        List<FurnitureItem> result = inventoryService.checkInventory("Chair");
+
+        // Verify
+        assertEquals(10, result.get(0).getQuantity());
+    }
+
+    @Test
+    public void testUpdateInventory() {
+        // Mock data
+        List<FurnitureItem> itemsToOrder = Arrays.asList(
+                new FurnitureItem("Chair", 10),
+                new FurnitureItem("Table", 5)
+        );
+
+        // Test
+        inventoryService.updateInventory(itemsToOrder);
+
+        // Verify
+        verify(furnitureDaoMock, times(1)).updateInventory(itemsToOrder);
+    }
+}
+*/
